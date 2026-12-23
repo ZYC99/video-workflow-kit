@@ -1,0 +1,23 @@
+# setup.cmd substitutes escaped TOML values on the target PC
+[mcp_servers.rhino]
+command = @ROUTER@
+args = ["--default-version", "8"]
+env = @RHENV@
+
+[mcp_servers.blender]
+command = @PY@
+args = ["-B", "-m", "blender_mcp"]
+startup_timeout_sec = 45
+env = @BENV@
+
+[mcp_servers.jianying_plus]
+command = @NODE@
+args = [@PLUS@]
+tool_timeout_sec = 1800
+env = @JENV@
+
+[mcp_servers.jianying_draft]
+command = @PY@
+args = ["-B", @DRAFT@]
+startup_timeout_sec = 45
+env = @DENV@

@@ -1,0 +1,38 @@
+name: Windows x64 compatibility
+on:
+  push:
+    branches: [main]
+    paths: ['windows/**', 'ci/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Fetch and verify pinned upstream packages
+        run: python -X utf8 ci/restore.py
+      - name: Check Windows launcher
+        working-directory: windows
+        run: |
+          .\setup.cmd verify
+          if ($LASTEXITCODE) {exit $LASTEXITCODE}
+          .\setup.cmd plan
+      - name: Test isolated install, MCP and offline timeline
+        run: python -X utf8 windows/tests/smoke.py
+      - name: Test Plus and Windows named pipes with fixtures
+        if: always()
+        working-directory: windows/tools/jianying_plus
+        run: node --test "test/*.test.mjs"
+

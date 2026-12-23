@@ -1,0 +1,9 @@
+# Preserve byte-for-byte integrity of files covered by SHA256SUMS.
+windows/** -text
+macos/** -text
+*.cmd -text
+*.pdf binary
+*.docx binary
+*.mp4 binary
+*.wav binary
+*.gz binary
