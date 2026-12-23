@@ -10,7 +10,7 @@ def require(ok, message):
 
 def assemble(root, draft):
     root = root.resolve(strict=True)
-    require(draft.strip() and draft not in ('草稿ID','替换为草稿ID'), '请用新建测试草稿返回的 projectId。')
+    require(draft is None or (draft.strip() and draft not in ('草稿ID','替换为草稿ID')), '请用新建测试草稿返回的 projectId。')
     with (root/'00_plan/shots.csv').open(newline='',encoding='utf-8-sig') as f:
         rows = list(csv.DictReader(f))
     require(1 <= len(rows) <= 48, '单次组装支持 1 到 48 段画面。长片请按手册拆分。')

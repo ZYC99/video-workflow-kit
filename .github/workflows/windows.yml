@@ -36,3 +36,5 @@ jobs:
         working-directory: windows/tools/jianying_plus
         run: node --test "test/*.test.mjs"
 
+      - name: Verify 30-second PowerShell media workflow
+        run: ./ci/media.ps1

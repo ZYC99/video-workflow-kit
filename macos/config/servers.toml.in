@@ -1,0 +1,19 @@
+# Placeholders are substituted by setup.sh. Do not paste this template into Codex.
+[mcp_servers.rhino]
+command = @ROUTER@
+args = ["--default-version", "8"]
+
+[mcp_servers.blender]
+command = @BLENDER@
+[mcp_servers.blender.env]
+BLENDER_HOST = "127.0.0.1"
+BLENDER_PORT = "9876"
+DISABLE_TELEMETRY = "true"
+
+[mcp_servers.jianying_plus]
+command = @NODE@
+args = [@JY@]
+tool_timeout_sec = 1800
+[mcp_servers.jianying_plus.env]
+JIANYING_NATIVE_BRIDGE_DISCOVERY = @BRIDGE@
+PATH = @BINPATH@

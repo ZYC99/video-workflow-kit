@@ -1,0 +1,53 @@
+[
+  {
+    "type": "add_video",
+    "path": "晨风.mp4"
+  },
+  {
+    "type": "set_canvas",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "type": "add_video",
+    "path": "归舟.mp4"
+  },
+  {
+    "type": "add_keyframes",
+    "target": "main",
+    "index": 0,
+    "frames": [
+      {
+        "timeMs": 0,
+        "scale": 1
+      },
+      {
+        "timeMs": 3700,
+        "scale": 1.24
+      }
+    ]
+  },
+  {
+    "type": "add_transition",
+    "afterIndex": 0,
+    "transitionId": "6724845717472416269",
+    "durationMs": 600
+  },
+  {
+    "type": "add_audio",
+    "path": "和弦.wav",
+    "startMs": 0,
+    "materialStartMs": 0,
+    "durationMs": 7600,
+    "volume": 55,
+    "fadeInMs": 250,
+    "fadeOutMs": 1000
+  },
+  {
+    "type": "add_srt",
+    "path": "两句字幕.srt",
+    "voiceId": "6855151419503153672",
+    "size": 9,
+    "y": -0.68
+  }
+]
