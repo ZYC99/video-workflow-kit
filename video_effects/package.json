@@ -1,0 +1,27 @@
+{
+  "name": "videokit-effects",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "demo": "node src/client.mjs demo",
+    "check": "node src/client.mjs check",
+    "studio": "remotion studio src/studio.jsx",
+    "bundle": "remotion bundle src/studio.jsx",
+    "browser": "remotion browser ensure",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@napi-rs/canvas": "1.2.1",
+    "@remotion/cli": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "zod": "4.6.7"
+  }
+}

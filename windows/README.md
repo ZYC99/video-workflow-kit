@@ -4,6 +4,10 @@
 
 **从 [Releases](https://github.com/ZYC99/video-workflow-kit/releases/latest) 下载 VideoKit-Windows-x64.zip 和同名 .sha256 文件。** 本目录的源码不含平台专用二进制依赖。安装包适用于原生 Windows x64，建议 Windows 11。桌面应用、登录授权和项目文件另备。
 
+## 选装视频特效
+
+完整包已附带 Remotion 工程与 video_effects MCP。装好下方列出的 Node.js 24、Python 3.12 和 FFmpeg 后，在解压根目录依次执行 `.\setup.cmd effects install` 和 `.\setup.cmd effects check`。首次需要联网获取 npm 依赖。执行 `.\setup.cmd effects demo` 生成 16 秒《日蚀》样片。原版 PDF 与 Word 讲解基础工作流，新增图层、独立安装和回退请看包内 `video_effects/README.md` 或 [在线特效手册](https://github.com/ZYC99/video-workflow-kit/tree/main/video_effects)。
+
 ## 1　准备软件
 
 安装 [Rhino 8](https://www.rhino3d.com/download/rhino-for-windows/8/latest/)、[Blender 5.2 x64](https://www.blender.org/download/previous-versions/) 和 [国内剪映专业版](https://www.capcut.cn/)。分别启动一次，完成授权，创建本地测试工程，保存并退出。只用剪辑功能时可先装剪映。安装器能在未启动桌面应用时注册服务。

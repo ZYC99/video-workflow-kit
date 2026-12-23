@@ -16,3 +16,8 @@ __pycache__/
 *.dwg
 *.blend*
 
+node_modules
+video_effects/build/
+video_effects/out/
+video_effects/.cache/
+*.dat

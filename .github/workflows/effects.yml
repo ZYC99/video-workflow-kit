@@ -1,0 +1,45 @@
+name: Video effects MCP
+on:
+  push:
+    branches: [main]
+    paths: ['video_effects/**', 'ci/effects.py', '.github/workflows/effects.yml', 'macos/scripts/manage.py', 'windows/scripts/manage.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  effects:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Windows codecs
+        if: runner.os == 'Windows'
+        run: |
+          if (!(Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg --yes --no-progress --limit-output
+          }
+      - name: Mac codecs and uv
+        if: runner.os == 'macOS'
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          command -v uv || brew install uv
+          command -v ffmpeg || brew install ffmpeg
+          if ! ffmpeg -hide_banner -encoders | grep 'libx264'; then
+            brew install ffmpeg-full
+            echo "$(brew --prefix ffmpeg-full)/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Check installer, Remotion bundle, MCP rendering and rollback
+        run: python -X utf8 ci/effects.py

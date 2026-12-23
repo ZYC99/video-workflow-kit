@@ -1,8 +1,18 @@
 # VideoKit  ·  本机建筑视频工作流
 
-把建筑模型做成一条可以继续修改的剪映时间线。Codex 负责整理分镜和调用工具，Rhino 8 提供几何，Blender 5.2 制作三维镜头，FFmpeg 编码，剪映专业版处理字幕、人声、配乐和交付。
+把建筑模型做成一条可以继续修改的剪映时间线。Codex 负责整理分镜和调用工具，Rhino 8 提供几何，Blender 5.2 制作三维镜头，video_effects 制作动态标注、标题和透明特效，FFmpeg 编码，剪映专业版处理字幕、人声、配乐和交付。
 
 [![Windows x64 tests](https://github.com/ZYC99/video-workflow-kit/actions/workflows/windows.yml/badge.svg)](https://github.com/ZYC99/video-workflow-kit/actions/workflows/windows.yml)
+
+[![Video effects MCP](https://github.com/ZYC99/video-workflow-kit/actions/workflows/effects.yml/badge.svg)](https://github.com/ZYC99/video-workflow-kit/actions/workflows/effects.yml)
+
+## 新增 Remotion 与 video_effects
+
+[![《日蚀》节选](video_effects/assets/eclipse.jpg)](https://github.com/ZYC99/video-workflow-kit/releases/download/v1.1.0/Eclipse.mp4)
+
+[16 秒《日蚀》](https://github.com/ZYC99/video-workflow-kit/releases/download/v1.1.0/Eclipse.mp4) · [片头叠加样片](https://github.com/ZYC99/video-workflow-kit/releases/download/v1.1.0/Morning-Tide.mp4) · [透明 MOV](https://github.com/ZYC99/video-workflow-kit/releases/download/v1.1.0/Morning-Tide-Alpha.mov) · [双平台安装、示例和参数](video_effects/README.md)
+
+已有 1.0 的电脑可以单独下载 [VideoKit-Effects.zip](https://github.com/ZYC99/video-workflow-kit/releases/latest/download/VideoKit-Effects.zip) 和 [SHA256](https://github.com/ZYC99/video-workflow-kit/releases/latest/download/VideoKit-Effects.zip.sha256)，无需重装原有三维和剪辑工具。两个完整包都附带此模块。特效用独立入口安装，第一次需要联网下载 npm 依赖。
 
 ## 下载与安装
 
@@ -25,6 +35,7 @@
 | --- | --- | --- |
 | Rhino → Blender | 3DM 副本、OBJ、MTL、贴图、坐标说明 | 用 10 × 4 × 3 米校验体检查单位和轴向 |
 | Blender → FFmpeg | 每镜头一套连续 PNG | 检查首帧、中帧和尾帧。五段共 900 帧 |
+| Blender → video_effects | 素材 MP4、标注坐标、时间和标题 | 用 PNG 预览，导出透明 MOV 或合成 MP4 |
 | FFmpeg → 剪映 | 30 fps MP4、字幕与可选音轨 | 按 CSV 核对时长和尺寸，生成粗剪参数 |
 | 剪映 → 交付 | 草稿、导出 MP4、素材与字幕备份 | 检查声音同步、转场、黑帧和解码 |
 

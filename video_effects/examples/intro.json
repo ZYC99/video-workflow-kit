@@ -1,0 +1,55 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "duration": 3.7,
+  "outputPath": "REPLACE_WITH_ABSOLUTE_PATH.mov",
+  "layers": [
+    {
+      "type": "title",
+      "text": "晨风归舟",
+      "size": 84,
+      "x": 0.69,
+      "y": 0.188,
+      "start": 0.1,
+      "duration": 3.3,
+      "color": "#fff1d3"
+    },
+    {
+      "type": "title",
+      "text": "MORNING TIDE",
+      "size": 24,
+      "x": 0.69,
+      "y": 0.275,
+      "start": 0.5,
+      "duration": 2.9,
+      "color": "#ffebc1"
+    },
+    {
+      "type": "glow",
+      "size": 59,
+      "y": 0.364,
+      "duration": 3.7,
+      "opacity": 0.78,
+      "color": "#ffbf72"
+    },
+    {
+      "type": "path",
+      "points": [
+        [
+          0.598,
+          0.247
+        ],
+        [
+          0.782,
+          0.247
+        ]
+      ],
+      "start": 0.16,
+      "duration": 3.24,
+      "color": "#ffdc9c",
+      "opacity": 0.9
+    }
+  ],
+  "background": "transparent"
+}

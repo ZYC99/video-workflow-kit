@@ -4,6 +4,10 @@
 
 **首次安装先读 [九页 PDF](docs/建筑视频制作与换机手册.pdf) 的第 2–4 页。** 另有 [Word](docs/建筑视频制作与换机手册.docx)、[可复制命令的 Markdown 版](docs/建筑视频制作与换机手册.md)、[来源、安装路径与验证说明](docs/组件与验证.md) 和 [七段 Codex 指令](templates/prompts.md)。
 
+## 选装视频特效
+
+完整包已附带 Remotion 工程与 video_effects MCP。装好下方列出的 Node.js 24、Python 3.12 和 FFmpeg 后，在解压根目录依次执行 `zsh setup.sh effects install` 和 `zsh setup.sh effects check`。首次需要联网获取 npm 依赖。执行 `zsh setup.sh effects demo` 生成 16 秒《日蚀》样片。原版 PDF 与 Word 讲解基础工作流，新增图层、独立安装和回退请看包内 `video_effects/README.md` 或 [在线特效手册](https://github.com/ZYC99/video-workflow-kit/tree/main/video_effects)。
+
 ## 1　装好基础软件
 
 1. 在“终端”执行 `uname -m`，应显示 `arm64`。完整安装脚本面向本机这组应用和版本，Windows、Intel Mac、国际版 CapCut 未适配。

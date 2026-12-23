@@ -173,6 +173,13 @@ def main():
     print('请按手册启用插件。先用 check 测服务，再打开三个应用运行 live。')
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['effects']:
+        fx = ROOT/'video_effects'/'install.py'
+        if not fx.is_file():
+            fx = ROOT.parent/'video_effects'/'install.py'
+        if not fx.is_file():
+            sys.exit('请解压含 video_effects 的新版完整包。')
+        sys.exit(subprocess.call([sys.executable, '-X', 'utf8', '-B', str(fx), *sys.argv[2:]]))
     parser=argparse.ArgumentParser()
     parser.add_argument('action',nargs='?',default='plan',choices=['plan','config','install','check','live','remove'])
     ARGS=parser.parse_args()

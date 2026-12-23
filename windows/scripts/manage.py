@@ -159,6 +159,13 @@ def main():
     write(RECORD,block);update(old,old+block)
     print('注册完成。运行 setup.cmd check，再按手册启用应用内插件。')
 if __name__=='__main__':
+    if sys.argv[1:2] == ['effects']:
+        fx = ROOT/'video_effects'/'install.py'
+        if not fx.is_file():
+            fx = ROOT.parent/'video_effects'/'install.py'
+        if not fx.is_file():
+            sys.exit('请解压含 video_effects 的新版完整包。')
+        sys.exit(subprocess.call([sys.executable, '-X', 'utf8', '-B', str(fx), *sys.argv[2:]]))
     try:sys.exit(main() or 0)
     except (OSError,ValueError,KeyError,RuntimeError,subprocess.CalledProcessError) as e: sys.exit('未完成。'+str(e))
 
